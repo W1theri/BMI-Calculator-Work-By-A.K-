@@ -1,16 +1,13 @@
-// Подключаем Express
 const express = require('express');
 const app = express();
 const port = 3000;
 
-// Middleware для обработки данных из формы
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Подключаем папку для статических файлов (CSS)
 app.use(express.static('public'));
 
-// Маршрут GET / - главная страница с формой
+// Маршрут GET /
 app.get('/', (req, res) => {
     res.send(`
         <!DOCTYPE html>
@@ -67,12 +64,11 @@ app.get('/', (req, res) => {
     `);
 });
 
-// Маршрут POST /calculate-bmi - обработка формы и расчет BMI
+// Маршрут POST /calculate-bmi
 app.post('/calculate-bmi', (req, res) => {
     const weight = parseFloat(req.body.weight);
     const height = parseFloat(req.body.height);
     
-    // Валидация на стороне сервера
     if (!weight || !height || weight <= 0 || height <= 0) {
         return res.send(`
             <!DOCTYPE html>
@@ -96,10 +92,8 @@ app.post('/calculate-bmi', (req, res) => {
         `);
     }
     
-    // Расчет BMI
     const bmi = (weight / (height * height)).toFixed(2);
     
-    // Определение категории
     let category = '';
     let categoryClass = '';
     let emoji = '';
@@ -122,7 +116,7 @@ app.post('/calculate-bmi', (req, res) => {
         emoji = '😰';
     }
     
-    // Отправка результата
+    // Sending resul
     res.send(`
         <!DOCTYPE html>
         <html lang="en">
@@ -168,7 +162,6 @@ app.post('/calculate-bmi', (req, res) => {
     `);
 });
 
-// Запуск сервера
 app.listen(port, () => {
     console.log(`🚀 BMI Calculator server is running on http://localhost:${port}`);
 });
